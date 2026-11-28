@@ -1,5 +1,7 @@
 # Minecraft Server Status Widget (WordPress)
 
+![Server status block](docs/screenshot.png)
+
 Shows whether a Minecraft Java server is online, with players, version and MOTD. Shortcode, widget and status badge. Uses the free status API of [VentroHosting](https://ventrohosting.com/tools/minecraft-server-status).
 
 ```
