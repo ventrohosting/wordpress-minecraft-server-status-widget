@@ -1,0 +1,9 @@
+.mcssw{padding:.6em .8em;border:1px solid rgba(127,127,127,.35);border-radius:8px;line-height:1.4}
+.mcssw p{margin:.2em 0}
+.mcssw-dot{display:inline-block;width:.7em;height:.7em;margin-right:.5em;border-radius:50%;background:#999}
+.mcssw-on{background:#2ea44f}
+.mcssw-off{background:#d1242f}
+.mcssw-meta{opacity:.8;font-size:.9em}
+.mcssw-motd{font-family:monospace;font-size:.85em;white-space:pre-wrap;opacity:.9}
+.mcssw-credit{font-size:.75em;opacity:.7}
+.mcssw-badge{max-width:100%;height:auto}
