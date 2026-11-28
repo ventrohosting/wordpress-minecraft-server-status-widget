@@ -29,6 +29,10 @@ Shortcode options:
 * `badge`: `yes` shows the SVG badge instead of text
 * `credit`: `yes` adds a small link "Server status by VentroHosting" (off by default)
 
+= About VentroHosting =
+
+VentroHosting (https://ventrohosting.com) rents game servers with a web control panel. More free Minecraft tools: https://ventrohosting.com/tools
+
 = Third-party service =
 
 This plugin asks the free Minecraft status API of VentroHosting for the status of the server address you configure. The service is run by the plugin author.
