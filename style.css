@@ -1,9 +1,20 @@
-.mcssw{padding:.6em .8em;border:1px solid rgba(127,127,127,.35);border-radius:8px;line-height:1.4}
-.mcssw p{margin:.2em 0}
-.mcssw-dot{display:inline-block;width:.7em;height:.7em;margin-right:.5em;border-radius:50%;background:#999}
-.mcssw-on{background:#2ea44f}
-.mcssw-off{background:#d1242f}
-.mcssw-meta{opacity:.8;font-size:.9em}
-.mcssw-motd{font-family:monospace;font-size:.85em;white-space:pre-wrap;opacity:.9}
-.mcssw-credit{font-size:.75em;opacity:.7}
-.mcssw-badge{max-width:100%;height:auto}
+.vmcs{--vmcs-ok:#1f9d55;--vmcs-bad:#d1344a;box-sizing:border-box;width:100%;max-width:460px;padding:16px;border:1px solid rgba(127,127,127,.28);border-radius:12px;background:rgba(127,127,127,.06);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.vmcs *{box-sizing:border-box}
+.vmcs-head{display:flex;align-items:center;gap:10px;min-width:0}
+.vmcs-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--vmcs-ok);box-shadow:0 0 0 4px rgba(31,157,85,.18)}
+.vmcs--offline .vmcs-dot{background:var(--vmcs-bad);box-shadow:0 0 0 4px rgba(209,52,74,.18)}
+.vmcs-name{min-width:0;overflow-wrap:anywhere;font-size:1.05rem;font-weight:700;line-height:1.25}
+.vmcs-state{margin-left:auto;flex:none;padding:2px 10px;border-radius:999px;background:rgba(31,157,85,.16);color:var(--vmcs-ok);font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.vmcs--offline .vmcs-state{background:rgba(209,52,74,.16);color:var(--vmcs-bad)}
+.vmcs-players{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;margin-top:14px}
+.vmcs-count{white-space:nowrap;font-size:1rem;font-variant-numeric:tabular-nums;opacity:.75}
+.vmcs-count b{font-size:1.55rem;font-weight:800;opacity:1;color:inherit}
+.vmcs-label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.vmcs-bar{height:6px;margin-top:8px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden}
+.vmcs-bar i{display:block;height:100%;min-width:4px;border-radius:999px;background:var(--vmcs-ok)}
+.vmcs-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vmcs-chip{padding:3px 10px;border:1px solid rgba(127,127,127,.35);border-radius:8px;font-size:.78rem;opacity:.85}
+.vmcs-motd{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#14181f;color:#e6ebf2;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.vmcs-note{margin:10px 0 0;font-size:.78rem;opacity:.7}
+.vmcs-note a{color:inherit}
+.vmcs-badge{display:block;max-width:100%;height:auto}
