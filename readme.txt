@@ -1,4 +1,4 @@
-=== Minecraft Server Status Widget ===
+=== Ventro Server Status for Minecraft ===
 Contributors: ventrohosting
 Tags: minecraft, server status, widget, shortcode, gaming
 Requires at least: 5.8
@@ -29,6 +29,8 @@ Shortcode options:
 * `badge`: `yes` shows the SVG badge instead of text
 * `credit`: `yes` adds a small link "Server status by VentroHosting" (off by default)
 
+This plugin is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
+
 = About VentroHosting =
 
 VentroHosting (https://ventrohosting.com) rents game servers with a web control panel. More free Minecraft tools: https://ventrohosting.com/tools
@@ -49,6 +51,10 @@ The API limits requests per source, so a very busy network of sites on one serve
 1. Upload the plugin folder to `/wp-content/plugins/` or install it from the Plugins screen.
 2. Activate the plugin.
 3. Add `[minecraft_status address="play.example.com"]` to a post or page, or add the "Minecraft Server Status" widget under Appearance > Widgets.
+
+== Screenshots ==
+
+1. The status box with players, version and MOTD.
 
 == Frequently Asked Questions ==
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Minecraft Server Status Widget
+ * Plugin Name:       Ventro Server Status for Minecraft
  * Plugin URI:        https://ventrohosting.com/tools/minecraft-server-status
  * Description:       Shows the live status of a Minecraft Java server (online, players, version, MOTD) with a shortcode, a widget or a status badge. Uses the free VentroHosting status API.
  * Version:           1.0.0
@@ -10,7 +10,7 @@
  * Author URI:        https://ventrohosting.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       minecraft-server-status-widget
+ * Text Domain:       ventro-server-status-for-minecraft
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -44,25 +44,25 @@ function mcssw_clean_address( $address ) {
 function mcssw_get_status( $address ) {
 	$address = mcssw_clean_address( $address );
 	if ( '' === $address ) {
-		return new WP_Error( 'invalid', __( 'Invalid server address.', 'minecraft-server-status-widget' ) );
+		return new WP_Error( 'invalid', __( 'Invalid server address.', 'ventro-server-status-for-minecraft' ) );
 	}
 	$key    = 'mcssw_' . md5( $address );
 	$cached = get_transient( $key );
 	if ( false !== $cached ) {
-		return is_array( $cached ) ? $cached : new WP_Error( 'unavailable', __( 'Status is currently unavailable.', 'minecraft-server-status-widget' ) );
+		return is_array( $cached ) ? $cached : new WP_Error( 'unavailable', __( 'Status is currently unavailable.', 'ventro-server-status-for-minecraft' ) );
 	}
 	$response = wp_remote_get(
 		add_query_arg( 'adresse', rawurlencode( $address ), MCSSW_API ),
 		array(
 			'timeout'    => 8,
-			'user-agent' => 'minecraft-server-status-widget/' . MCSSW_VERSION . '; ' . home_url(),
+			'user-agent' => 'ventro-server-status-for-minecraft/' . MCSSW_VERSION . '; ' . home_url(),
 			'headers'    => array( 'Accept' => 'application/json' ),
 		)
 	);
 	$body = is_wp_error( $response ) ? null : json_decode( wp_remote_retrieve_body( $response ), true );
 	if ( ! is_array( $body ) || empty( $body['ok'] ) ) {
 		set_transient( $key, 'fail', MINUTE_IN_SECONDS );
-		return new WP_Error( 'unavailable', __( 'Status is currently unavailable.', 'minecraft-server-status-widget' ) );
+		return new WP_Error( 'unavailable', __( 'Status is currently unavailable.', 'ventro-server-status-for-minecraft' ) );
 	}
 	$players = isset( $body['players'] ) && is_numeric( $body['players'] ) ? (int) $body['players'] : null;
 	$max     = isset( $body['max'] ) && is_numeric( $body['max'] ) ? (int) $body['max'] : null;
@@ -103,30 +103,30 @@ function mcssw_render( $args ) {
 	);
 	$address = mcssw_clean_address( $args['address'] );
 	if ( '' === $address ) {
-		return current_user_can( 'edit_posts' ) ? '<p class="vmcs-note">' . esc_html__( 'Minecraft Server Status: please set a valid address, for example play.example.com.', 'minecraft-server-status-widget' ) . '</p>' : '';
+		return current_user_can( 'edit_posts' ) ? '<p class="vmcs-note">' . esc_html__( 'Minecraft Server Status: please set a valid address, for example play.example.com.', 'ventro-server-status-for-minecraft' ) . '</p>' : '';
 	}
 	$label = '' !== $args['name'] ? $args['name'] : $address;
 	if ( $args['badge'] ) {
-		$out = '<div class="vmcs-badgewrap"><img class="vmcs-badge" src="' . esc_url( MCSSW_BADGE . rawurlencode( $address ) . '.svg' ) . '" alt="' . esc_attr( sprintf( /* translators: %s: server name */ __( 'Status of %s', 'minecraft-server-status-widget' ), $label ) ) . '" loading="lazy" /></div>';
+		$out = '<div class="vmcs-badgewrap"><img class="vmcs-badge" src="' . esc_url( MCSSW_BADGE . rawurlencode( $address ) . '.svg' ) . '" alt="' . esc_attr( sprintf( /* translators: %s: server name */ __( 'Status of %s', 'ventro-server-status-for-minecraft' ), $label ) ) . '" loading="lazy" /></div>';
 	} else {
 		$s      = mcssw_get_status( $address );
 		$online = ! is_wp_error( $s ) && $s['online'];
 		$out    = '<div class="vmcs ' . ( $online ? 'vmcs--online' : 'vmcs--offline' ) . '"><div class="vmcs-head"><span class="vmcs-dot" aria-hidden="true"></span><span class="vmcs-name">' . esc_html( $label ) . '</span>';
 		if ( ! is_wp_error( $s ) ) {
-			$out .= '<span class="vmcs-state">' . esc_html( $s['online'] ? __( 'Online', 'minecraft-server-status-widget' ) : __( 'Offline', 'minecraft-server-status-widget' ) ) . '</span>';
+			$out .= '<span class="vmcs-state">' . esc_html( $s['online'] ? __( 'Online', 'ventro-server-status-for-minecraft' ) : __( 'Offline', 'ventro-server-status-for-minecraft' ) ) . '</span>';
 		}
 		$out .= '</div>';
 		if ( is_wp_error( $s ) ) {
 			$out .= '<p class="vmcs-note">' . esc_html( $s->get_error_message() ) . '</p>';
 		} elseif ( $s['online'] ) {
 			if ( null !== $s['players'] ) {
-				$out .= '<div class="vmcs-players"><span class="vmcs-count"><b>' . esc_html( number_format_i18n( $s['players'] ) ) . '</b>' . ( null !== $s['max'] ? ' / ' . esc_html( number_format_i18n( $s['max'] ) ) : '' ) . '</span><span class="vmcs-label">' . esc_html__( 'Players', 'minecraft-server-status-widget' ) . '</span></div>';
+				$out .= '<div class="vmcs-players"><span class="vmcs-count"><b>' . esc_html( number_format_i18n( $s['players'] ) ) . '</b>' . ( null !== $s['max'] ? ' / ' . esc_html( number_format_i18n( $s['max'] ) ) : '' ) . '</span><span class="vmcs-label">' . esc_html__( 'Players', 'ventro-server-status-for-minecraft' ) . '</span></div>';
 				if ( null !== $s['percent'] ) {
 					$out .= '<div class="vmcs-bar" role="presentation"><i style="width:' . (int) $s['percent'] . '%"></i></div>';
 				}
 			}
 			if ( '' !== $s['version'] ) {
-				$out .= '<div class="vmcs-meta"><span class="vmcs-chip">' . esc_html( sprintf( /* translators: %s: Minecraft version */ __( 'Version: %s', 'minecraft-server-status-widget' ), $s['version'] ) ) . '</span></div>';
+				$out .= '<div class="vmcs-meta"><span class="vmcs-chip">' . esc_html( sprintf( /* translators: %s: Minecraft version */ __( 'Version: %s', 'ventro-server-status-for-minecraft' ), $s['version'] ) ) . '</span></div>';
 			}
 			if ( $args['motd'] && '' !== $s['motd'] ) {
 				$out .= '<pre class="vmcs-motd">' . esc_html( $s['motd'] ) . '</pre>';
@@ -135,7 +135,7 @@ function mcssw_render( $args ) {
 		$out .= '</div>';
 	}
 	if ( $args['credit'] ) {
-		$out .= '<p class="vmcs-note"><a href="https://ventrohosting.com/tools/minecraft-server-status" target="_blank" rel="noopener">' . esc_html__( 'Server status by VentroHosting', 'minecraft-server-status-widget' ) . '</a></p>';
+		$out .= '<p class="vmcs-note"><a href="https://ventrohosting.com/tools/minecraft-server-status" target="_blank" rel="noopener">' . esc_html__( 'Server status by VentroHosting', 'ventro-server-status-for-minecraft' ) . '</a></p>';
 	}
 	return $out;
 }

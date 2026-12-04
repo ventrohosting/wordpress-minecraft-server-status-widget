@@ -8,8 +8,8 @@ class MCSSW_Widget extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'mcssw_widget',
-			__( 'Minecraft Server Status', 'minecraft-server-status-widget' ),
-			array( 'description' => __( 'Shows whether your Minecraft server is online and how many players are on it.', 'minecraft-server-status-widget' ) )
+			__( 'Minecraft Server Status', 'ventro-server-status-for-minecraft' ),
+			array( 'description' => __( 'Shows whether your Minecraft server is online and how many players are on it.', 'ventro-server-status-for-minecraft' ) )
 		);
 	}
 
@@ -34,9 +34,9 @@ class MCSSW_Widget extends WP_Widget {
 	public function form( $instance ) {
 		$instance = wp_parse_args( (array) $instance, array( 'title' => '', 'address' => '', 'name' => '', 'motd' => 1, 'badge' => 0, 'credit' => 0 ) );
 		$fields   = array(
-			'title'   => __( 'Title', 'minecraft-server-status-widget' ),
-			'address' => __( 'Server address (play.example.com or play.example.com:25566)', 'minecraft-server-status-widget' ),
-			'name'    => __( 'Display name (optional)', 'minecraft-server-status-widget' ),
+			'title'   => __( 'Title', 'ventro-server-status-for-minecraft' ),
+			'address' => __( 'Server address (play.example.com or play.example.com:25566)', 'ventro-server-status-for-minecraft' ),
+			'name'    => __( 'Display name (optional)', 'ventro-server-status-for-minecraft' ),
 		);
 		foreach ( $fields as $key => $label ) {
 			printf(
@@ -48,9 +48,9 @@ class MCSSW_Widget extends WP_Widget {
 			);
 		}
 		$checks = array(
-			'motd'   => __( 'Show the MOTD', 'minecraft-server-status-widget' ),
-			'badge'  => __( 'Show a status badge image instead of text', 'minecraft-server-status-widget' ),
-			'credit' => __( 'Show a small "Server status by VentroHosting" link (off by default)', 'minecraft-server-status-widget' ),
+			'motd'   => __( 'Show the MOTD', 'ventro-server-status-for-minecraft' ),
+			'badge'  => __( 'Show a status badge image instead of text', 'ventro-server-status-for-minecraft' ),
+			'credit' => __( 'Show a small "Server status by VentroHosting" link (off by default)', 'ventro-server-status-for-minecraft' ),
 		);
 		foreach ( $checks as $key => $label ) {
 			printf(

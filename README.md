@@ -1,4 +1,4 @@
-# Minecraft Server Status Widget (WordPress)
+# Ventro Server Status for Minecraft (WordPress)
 
 ![Server status block](docs/screenshot.png)
 
